@@ -19,8 +19,8 @@ public class CarController {
 
     @GetMapping(value = "/cars")
     public String printCarsView(@RequestParam(value = "count", required = false)
-                                    Integer count, ModelMap model) {
-        model.addAttribute("cars",carService.getCars(count));
+                                Integer count, ModelMap model) {
+        model.addAttribute("cars", carService.getCars(count));
         return "cars";
     }
 }

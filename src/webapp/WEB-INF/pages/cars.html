@@ -1,10 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Our fleet</title>
+    <style>
+        table {
+            width: 50%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: gold;
+        }
+
+    </style>
 </head>
 <body>
+<h2 style="text-align: center">List of cars</h2>
+<table>
+    <thead>
+    <tr>
+        <th>model</th>
+        <th>series</th>
+        <th>year</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="car : ${cars}">
+        <td th:text="${car.model}">Brand</td>
+
+        <td th:text="${car.series}">Series</td>
+
+        <td th:text="${car.year}">Year</td>
+    </tr>
+
+    </tbody>
+</table>
+
 
 </body>
 </html>
